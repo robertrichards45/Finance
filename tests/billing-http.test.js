@@ -115,3 +115,21 @@ test('interview practice needs AI, a draft and a job posting',async()=>{const s=
  await s.paid('monthly');s.service.manual(o.id,s.user);const v=await s.service.interview(o.id,s.user);assert.equal(v.questions.length,1);
  assert.equal(s.service.view(s.service.own(o.id,s.user)).interview.questions[0].question,'Tell me about reporting.');
 }finally{s.close();}});
+test('nudges: free résumé upgrade email and unfinished checkout email, once each, never to buyers',async()=>{const s=fixture();try{
+ const day=86400000,now=Date.now();s.config.postalAddress='PO Box 1, Example City, ST 00000';
+ const owner=s.user.owner;
+ s.store.put('order','ord-free',owner,'review',{input:{},email:'x@example.test'});
+ s.store.put('free_order',owner,owner,'active',{orderId:'ord-free'});
+ s.store.put('billing_checkout','cs_1',owner,'expired',{planId:'access7'});
+ assert.equal(s.service.nudges(now),0,'too soon for both');
+ assert.equal(s.service.nudges(now+2.5*day),2);
+ assert.equal(s.service.nudges(now+2.6*day),0,'only once');
+ const mails=s.store.list('mail').filter(m=>m.id.startsWith('nudge-'));
+ assert.equal(mails.length,2);
+ assert.ok(mails.every(m=>/Unsubscribe: .*\/unsubscribe\?u=/.test(m.data.message)&&/PO Box 1/.test(m.data.message)));
+ assert.ok(mails.some(m=>/7-Day Access/.test(m.data.message)&&/haven't been charged/.test(m.data.message)));
+ const buyer=s.login('buyer@example.test');
+ s.store.put('billing_checkout','cs_2',buyer.owner,'pending',{planId:'federal'});
+ s.store.put('billing_payment:live','pay_9',buyer.owner,'verified',{planId:'federal',amountCents:3900,liveMode:true,currency:'usd'});
+ assert.equal(s.service.nudges(now+day),0,'buyers are skipped');
+}finally{s.close();}});
