@@ -121,7 +121,7 @@ def shell(slug, title, description, body, ld):
             f'<link rel="icon" href="/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/growth.css">'
             f'<script type="application/ld+json">{ld}</script><script src="/growth.js" defer></script></head><body><a class="skip" href="#main">Skip to content</a>'
             f'<header class="site-header"><a class="logo" href="/">CareerLaunch<span>AI</span></a></header><main id="main" class="shell growth-main">{body}</main>'
-            f'<footer><div class="footer-links"><a href="/guides">Résumé guides</a><a href="/resume-examples">Résumé examples by job</a><a href="/job-match-checker">Free job match checker</a>'
+            f'<footer><div class="footer-links"><a href="/about">About</a><a href="/guides">Résumé guides</a><a href="/resume-examples">Résumé examples by job</a><a href="/job-match-checker">Free job match checker</a>'
             f'<a href="/cover-letter-check">Free cover letter check</a><a href="/policies">Policies</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>'
             f'<p class="fine">CareerLaunch AI is independent and not affiliated with any employer or government agency. Examples use fictional applicants.</p></footer></body></html>')
 
